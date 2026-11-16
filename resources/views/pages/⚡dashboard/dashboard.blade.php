@@ -1,4 +1,5 @@
 <div>
+    <h1>Dashboard</h1>
 
     <form action="{{ route('logout') }}" method="POST">
         @csrf
