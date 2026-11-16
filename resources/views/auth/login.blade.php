@@ -13,6 +13,8 @@
 
         <label><input type="checkbox" name="remember"> Se souvenir de moi</label>
 
+        <a href="{{ route('password.reset') }}">Mot de passe oublié ?</a>
+
         <button type="submit">Se connecter</button>
     </form>
 </x-public.auth>
