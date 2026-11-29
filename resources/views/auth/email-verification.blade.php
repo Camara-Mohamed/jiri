@@ -1,13 +1,19 @@
 <x-public.auth>
-    <form method="POST" action="{{ route('password.email') }}">
+    <h1>Vérifiez votre adresse e-mail</h1>
+
+    @if (session('status') === 'verification-link-sent')
+        <p role="status">Un nouveau lien vous à été envoyé.</p>
+    @endif
+
+    <form method="POST" action="{{ route('verification.send') }}">
         @csrf
 
-        <div>Vous avez déjà un compte ? <a href="{{ route('login') }}">Se connecter</a></div>
+        <button type="submit">Renvoyer l'e-mail de vérification</button>
+    </form>
 
-        <label for="email">Adresse e-mail</label>
-        <input id="email" type="email" name="email" value="{{ old('email') }}" required>
-        @error('email') <p>{{ $message }}</p> @enderror
+    <form method="POST" action="{{ route('logout') }}">
+        @csrf
 
-        <button type="submit">Verifier l'adresse e-mail</button>
+        <button type="submit">Se déconnecter</button>
     </form>
 </x-public.auth>

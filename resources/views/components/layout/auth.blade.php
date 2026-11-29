@@ -1,3 +1,5 @@
+@props(['title' => 'Jiri'])
+
 <!doctype html>
 <html lang="fr">
 <head>
@@ -6,6 +8,6 @@
     <title>{{ $title }} | {{ config('app.name') }}</title>
 </head>
 <body>
-
+    {{ $slot }}
 </body>
 </html>
