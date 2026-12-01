@@ -1,6 +1,6 @@
 <?php
 
 return [
-    'student' => 'Évaluer',
+    'evaluated' => 'Évaluer',
     'evaluator' => 'Évaluateur',
 ];
