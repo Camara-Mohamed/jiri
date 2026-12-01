@@ -1,19 +1,21 @@
 <x-public.auth>
-    <h1>Vérifiez votre adresse e-mail</h1>
+    <div class="flex flex-col gap-6">
+        <h1 class="text-2xl font-normal text-black">Vérifiez votre adresse e-mail</h1>
 
-    @if (session('status') === 'verification-link-sent')
-        <p role="status">Un nouveau lien vous à été envoyé.</p>
-    @endif
+        @if (session('status') === 'verification-link-sent')
+            <x-form.status message="Un nouveau lien vous à été envoyé." />
+        @endif
 
-    <form method="POST" action="{{ route('verification.send') }}">
-        @csrf
+        <form method="POST" action="{{ route('verification.send') }}">
+            @csrf
 
-        <button type="submit">Renvoyer l'e-mail de vérification</button>
-    </form>
+            <x-ui.button type="submit">Renvoyer l'e-mail de vérification</x-ui.button>
+        </form>
 
-    <form method="POST" action="{{ route('logout') }}">
-        @csrf
+        <form method="POST" action="{{ route('logout') }}">
+            @csrf
 
-        <button type="submit">Se déconnecter</button>
-    </form>
+            <x-ui.button type="submit" variant="secondary">Se déconnecter</x-ui.button>
+        </form>
+    </div>
 </x-public.auth>

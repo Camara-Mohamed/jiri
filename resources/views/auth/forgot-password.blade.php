@@ -1,15 +1,18 @@
 <x-public.auth>
-    <form method="POST" action="{{ route('password.email') }}">
+    <form method="POST" action="{{ route('password.email') }}" class="flex flex-col gap-6">
         @csrf
 
-        <h1>Mot de passe oublié</h1>
+        <h1 class="text-2xl font-normal text-black">Mot de passe oublié</h1>
 
-        <div>Retourner à la page de connexion ? <a href="{{ route('login') }}">Se connecter</a></div>
+        <p class="text-sm text-gray-600">
+            Retourner à la page de connexion ?
+            <x-ui.link href="{{ route('login') }}">Se connecter</x-ui.link>
+        </p>
 
-        <label for="email">Adresse e-mail</label>
-        <input id="email" type="email" name="email" value="{{ old('email') }}" required autocomplete="email">
-        @error('email') <p>{{ $message }}</p> @enderror
+        <x-form.status />
 
-        <button type="submit">Envoyer le lien de réinitialisation</button>
+        <x-form.input name="email" type="email" label="Adresse e-mail" required />
+
+        <x-ui.button type="submit">Envoyer le lien de réinitialisation</x-ui.button>
     </form>
 </x-public.auth>

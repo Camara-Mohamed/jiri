@@ -1,26 +1,19 @@
 <x-public.auth>
-    <form method="POST" action="{{ route('register.store') }}">
+    <form method="POST" action="{{ route('register.store') }}" class="flex flex-col gap-6">
         @csrf
 
-        <h1>Inscription</h1>
+        <h1 class="text-2xl font-normal text-black">Inscription</h1>
 
-        <div>Vous avez déjà un compte ? <a href="{{ route('login') }}">Se connecter</a></div>
+        <p class="text-sm text-gray-600">
+            Vous avez déjà un compte ?
+            <x-ui.link href="{{ route('login') }}">Se connecter</x-ui.link>
+        </p>
 
-        <label for="name">Nom</label>
-        <input id="name" type="text" name="name" value="{{ old('name') }}" required>
-        @error('name') <p>{{ $message }}</p> @enderror
+        <x-form.input name="name" type="text" label="Nom" required />
+        <x-form.input name="email" type="email" label="Adresse e-mail" required />
+        <x-form.input name="password" type="password" label="Mot de passe" required />
+        <x-form.input name="password_confirmation" type="password" label="Confirmer le mot de passe" required />
 
-        <label for="email">Adresse e-mail</label>
-        <input id="email" type="email" name="email" value="{{ old('email') }}" required>
-        @error('email') <p>{{ $message }}</p> @enderror
-
-        <label for="password">Mot de passe</label>
-        <input id="password" type="password" name="password" required>
-        @error('password') <p>{{ $message }}</p> @enderror
-
-        <label for="password_confirmation">Confirmer le mot de passe</label>
-        <input id="password_confirmation" type="password" name="password_confirmation" required>
-
-        <button type="submit">S'inscrire</button>
+        <x-ui.button type="submit">S'inscrire</x-ui.button>
     </form>
 </x-public.auth>

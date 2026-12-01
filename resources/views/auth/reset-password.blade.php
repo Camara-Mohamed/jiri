@@ -1,24 +1,20 @@
 <x-public.auth>
-    <form method="POST" action="{{ route('password.update') }}">
+    <form method="POST" action="{{ route('password.update') }}" class="flex flex-col gap-6">
         @csrf
 
-        <h1>Nouveau mot de passe</h1>
+        <h2 class="text-2xl font-normal text-black">Nouveau mot de passe</h2>
 
         <input type="hidden" name="token" value="{{ request()->route('token') }}">
 
-        <div>Vous avez déjà un compte ? <a href="{{ route('login') }}">Se connecter</a></div>
+        <p class="text-sm text-gray-600">
+            Vous avez déjà un compte ?
+            <x-ui.link href="{{ route('login') }}">Se connecter</x-ui.link>
+        </p>
 
-        <label for="email">Adresse e-mail</label>
-        <input id="email" type="email" name="email" value="{{ old('email', request('email')) }}" required autocomplete="email">
-        @error('email') <p>{{ $message }}</p> @enderror
+        <x-form.input name="email" type="email" label="Adresse e-mail" required />
+        <x-form.input name="password" type="password" label="Nouveau mot de passe" required />
+        <x-form.input name="password_confirmation" type="password" label="Confirmer le mot de passe" required />
 
-        <label for="password">Nouveau mot de passe</label>
-        <input id="password" type="password" name="password" required autocomplete="new-password">
-        @error('password') <p>{{ $message }}</p> @enderror
-
-        <label for="password_confirmation">Confirmer le mot de passe</label>
-        <input id="password_confirmation" type="password" name="password_confirmation" required autocomplete="new-password">
-
-        <button type="submit">Changer le mot de passe</button>
+        <x-ui.button type="submit">Changer le mot de passe</x-ui.button>
     </form>
 </x-public.auth>
