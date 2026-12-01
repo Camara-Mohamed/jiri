@@ -12,7 +12,7 @@
     type="{{ $type }}"
     {{ $attributes->class([
         'inline-flex items-center justify-center px-4 py-3 rounded-2xl text-sm font-semibold',
-        'transition duration-300 ease-(--ease-spring)',
+        'my-transition',
         $variants[$variant] ?? $variants['primary'],
     ]) }}
 >

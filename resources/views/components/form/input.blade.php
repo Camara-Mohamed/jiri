@@ -16,10 +16,12 @@
         id="{{ $name }}"
         type="{{ $type }}"
         name="{{ $name }}"
+        value="{{ old($name) }}"
+        autocomplete="{{ $name }}"
         @required($required)
         {{ $attributes->merge(['class' =>
             'w-full rounded-2xl border border-gray-300 bg-white px-4 py-3 text-sm text-black ' .
-            'placeholder:text-gray-500 hover:border-green-600 focus:border-green-700 transition-colors'
+            'placeholder:text-gray-500 hover:border-green-600 focus:border-green-700 my-transition'
         ]) }}
     />
 
