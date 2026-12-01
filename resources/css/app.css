@@ -12,6 +12,45 @@
 
     --font-sans: var(--font-primary);
 
+    /* Les Couleurs */
+    --color-bg-main: #F3F5F4;
+    --color-bg-light: #E4EBE8;
+
+    --color-c-purple: #7C4A7F;
+    --color-c-blue: #3B6FE8;
+
+    --color-c-black: #000000;
+    --color-c-white: #FFFFFF;
+
+    --color-text-normal: #111214;
+    --color-text-light: #5D6764;
+
+    --color-c-green: #3F6F62;
+    --color-c-green-hover: #CFE0DA;
+
+    /* Status */
+    --color-c-sucess: #3E7862;
+    --color-c-sucess-light: #DCEAE4;
+    --color-c-alert: #AD4A42;
+    --color-c-alert-light: #F1DEDB;
+    --color-c-warn: #8A5A00;
+    --color-c-warn-light: #FBEFD5;
+    --color-c-info: #3B4F68;
+    --color-c-info-light: #E7ECF2;
+    --color-c-none: #5A5F63;
+    --color-c-none-light: #ECEDEE;
+
     /* Les Animations */
     --ease-spring: cubic-bezier(0.35, 1.60, 0.65, 1);
+
+    /* Les Durations */
+    --duration-animation : 200ms;
+
+}
+
+/* Les transitions */
+@utility my-transition {
+    transition-property: all;
+    transition-duration: var(--duration-animation);
+    transition-timing-function: var(--ease-spring);
 }
