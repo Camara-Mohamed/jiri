@@ -16,8 +16,10 @@
         id="{{ $name }}"
         type="{{ $type }}"
         name="{{ $name }}"
-        value="{{ old($name) }}"
-        autocomplete="{{ $name }}"
+        @unless($type === 'password') value="{{ old($name) }}" @endunless
+
+        {{-- TODO : mettre autocomplete sur chaque champ, pas ici --}}
+
         @required($required)
         {{ $attributes->merge(['class' =>
             'w-full rounded-2xl border border-gray-300 bg-white px-4 py-3 text-sm text-black ' .
