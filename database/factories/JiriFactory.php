@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Enums\JiriStatus;
 use App\Models\Jiri;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
@@ -22,7 +23,7 @@ class JiriFactory extends Factory
             'date' => $this->faker->date(),
             'start_time' => '09:00',
             'end_time' => '10:00',
-            'status' => 'to_come',
+            'status' => $this->faker->randomElement(JiriStatus::cases()),
             'created_at' => Carbon::now(),
             'updated_at' => Carbon::now(),
         ];
