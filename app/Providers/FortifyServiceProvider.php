@@ -53,8 +53,24 @@ class FortifyServiceProvider extends ServiceProvider
             );
         });
 
+        Fortify::registerView(function () {
+            return view('auth.register');
+        });
+
         Fortify::loginView(function () {
             return view('auth.login');
+        });
+
+        Fortify::requestPasswordResetLinkView(function () {
+            return view('auth.forgot-password');
+        });
+
+        Fortify::resetPasswordView(function () {
+            return view('auth.reset-password');
+        });
+
+        Fortify::verifyEmailView(function () {
+            return view('auth.email-verification');
         });
     }
 }

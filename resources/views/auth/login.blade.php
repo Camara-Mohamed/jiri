@@ -1,16 +1,24 @@
 <x-public.auth>
-    <form method="POST" action="{{ route('login') }}">
+    <form method="POST" action="{{ route('login.store') }}" class="flex flex-col gap-6">
         @csrf
 
-        <label for="email">Adresse e-mail</label>
-        <input id="email" type="email" name="email" value="{{ old('email') }}" required>
-        @error('email') <p>{{ $message }}</p> @enderror
+        <h1 class="text-2xl font-normal text-black">Connexion</h1>
 
-        <label for="password">Mot de passe</label>
-        <input id="password" type="password" name="password" >
+        <p class="text-sm text-gray-600">
+            Vous n'avez pas de compte ?
+            <x-ui.link href="{{ route('register') }}">S'inscrire</x-ui.link>
+        </p>
 
-        <label><input type="checkbox" name="remember"> Se souvenir de moi</label>
+        <x-form.status />
 
-        <button type="submit">Se connecter</button>
+        <x-form.input name="email" type="email" label="Adresse e-mail" required />
+        <x-form.input name="password" type="password" label="Mot de passe" required />
+
+        <div class="flex items-center justify-between gap-4">
+            <x-form.checkbox name="remember" label="Se souvenir de moi" />
+            <x-ui.link href="{{ route('password.request') }}">Mot de passe oublié ?</x-ui.link>
+        </div>
+
+        <x-ui.button type="submit">Se connecter</x-ui.button>
     </form>
 </x-public.auth>
