@@ -1,8 +1,17 @@
 @import 'tailwindcss';
+@import './fonts.css';
 
 @source '../views';
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+
+    /* Les Fonts */
+    --font-primary: 'Open Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-secondary: 'DM Serif Display', serif;
+
+    --font-sans: var(--font-primary);
+
+    /* Les Animations */
+    --ease-spring: cubic-bezier(0.35, 1.60, 0.65, 1);
 }
