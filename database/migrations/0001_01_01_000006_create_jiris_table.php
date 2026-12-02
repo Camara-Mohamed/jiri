@@ -19,6 +19,7 @@ return new class extends Migration
             $table->time('end_time');
             $table->enum('status', array_column(JiriStatus::cases(), 'value'))
                 ->default(JiriStatus::Upcoming->value);
+            $table->string('local')->nullable();
             $table->timestamps();
             $table->softDeletes();
 

@@ -44,4 +44,9 @@ class Contact extends Model
             ->withPivot(['github_url', 'figma_url', 'site_url', 'documentation_url', 'other_url'])
             ->withTimestamps();
     }
+
+    public function fullName(): string
+    {
+        return $this->first_name.' '.$this->last_name;
+    }
 }

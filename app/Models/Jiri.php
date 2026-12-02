@@ -13,7 +13,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-#[Fillable(['user_id', 'title', 'description', 'date', 'start_time', 'end_time', 'status'])]
+#[Fillable(['user_id', 'title', 'description', 'date', 'start_time', 'end_time', 'status', 'local'])]
 class Jiri extends Model
 {
     /** @use HasFactory<JiriFactory> */
