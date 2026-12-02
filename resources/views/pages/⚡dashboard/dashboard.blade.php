@@ -12,11 +12,12 @@
     <h2>Les Jiris</h2>
     <ul>
         @forelse($this->jiris as $jiri)
-            {{ $jiri->status->label() }}
-            <li>{{ $jiri->title }} - {{ $jiri->date->format('d/m/Y') }} {{ $jiri->start_time }} - {{ $jiri->end_time }}
-                | {{ $jiri->local }}
+            <li>
+                <span>{{ $jiri->status->label() }}</span>
+                <h3>{{ $jiri->title }}</h3>
+                <p>{{ $jiri->formattedDateText() }} | {{ $jiri->formattedTimeStartAndEnd() }} | {{ $jiri->local }}</p>
+                <a href="#">En savoir plus -></a>
             </li>
-            <a href="#">En savoir plus -></a>
         @empty
             <li>Il y'a aucun jiri.</li>
         @endforelse
@@ -25,12 +26,11 @@
     <h2>Les Projets</h2>
     <ul>
         @forelse($this->projects as $project)
-            <div>
-                <li>{{ $project->title }}</li>
+            <li>
+                <h3>{{ $project->title }}</h3>
                 <p>{{ $project->description }}</p>
-
                 <a href="#">En savoir plus -></a>
-            </div>
+            </li>
         @empty
             <li>Il y'a aucun projet.</li>
         @endforelse
