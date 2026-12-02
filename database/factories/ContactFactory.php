@@ -21,7 +21,7 @@ class ContactFactory extends Factory
             'first_name' => $this->faker->firstName(),
             'last_name' => $this->faker->lastName(),
             'email' => $this->faker->unique()->safeEmail(),
-            'matricule' => '#'.$this->faker->unique()->numerify('######'),
+            'matricule' => $this->faker->boolean() ? '#'.$this->faker->unique()->numerify('######') : null,
             'created_at' => Carbon::now(),
             'updated_at' => Carbon::now(),
         ];
