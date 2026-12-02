@@ -14,6 +14,6 @@
         <x-form.input name="password" type="password" label="Mot de passe" required />
         <x-form.input name="password_confirmation" type="password" label="Confirmer le mot de passe" required />
 
-        <x-ui.button type="submit">S'inscrire</x-ui.button>
+        <x-form.button type="submit">S'inscrire</x-form.button>
     </form>
 </x-public.auth>

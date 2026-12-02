@@ -13,6 +13,6 @@
 
         <x-form.input name="email" type="email" label="Adresse e-mail" required />
 
-        <x-ui.button type="submit">Envoyer le lien de réinitialisation</x-ui.button>
+        <x-form.button type="submit">Envoyer le lien de réinitialisation</x-form.button>
     </form>
 </x-public.auth>

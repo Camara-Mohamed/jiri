@@ -9,13 +9,13 @@
         <form method="POST" action="{{ route('verification.send') }}">
             @csrf
 
-            <x-ui.button type="submit">Renvoyer l'e-mail de vérification</x-ui.button>
+            <x-form.button type="submit">Renvoyer l'e-mail de vérification</x-form.button>
         </form>
 
         <form method="POST" action="{{ route('logout') }}">
             @csrf
 
-            <x-ui.button type="submit" variant="secondary">Se déconnecter</x-ui.button>
+            <x-form.button type="submit" variant="secondary">Se déconnecter</x-form.button>
         </form>
     </div>
 </x-public.auth>
