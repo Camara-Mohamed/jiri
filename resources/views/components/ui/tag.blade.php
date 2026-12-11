@@ -16,7 +16,7 @@
 @endphp
 
 <span {{ $attributes->class([
-    'inline-flex items-center rounded-2xl px-2 py-1 text-xs font-semibold',
+    'inline-flex w-fit items-center rounded-2xl px-2 py-1 text-xs font-semibold',
     $variants[$variant] ?? $variants['primary'],
 ]) }}>
     {{ $slot }}
