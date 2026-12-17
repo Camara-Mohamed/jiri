@@ -3,13 +3,16 @@
         <x-ui.titles.h2>Dashboard</x-ui.titles.h2>
 
         <div class="flex flex-wrap items-center gap-3">
-            <button type="button" @click="$dispatch('open-drawer', { form: 'modals::jiris.create', title: 'Ajouter un jiri' })" class="my-transition inline-flex items-center gap-1 rounded-2xl bg-c-green px-4 py-3 font-primary text-sm font-semibold text-c-white hover:bg-c-green/90">
+            <button type="button" @click="$dispatch('open-drawer', { form: 'modals::jiris.create', title: 'Ajouter un jiri' })" class="my-transition inline-flex items-center gap-2 rounded-2xl bg-c-green px-4 py-3 font-primary text-sm font-semibold text-c-white hover:bg-c-green/90">
+                <x-icons.plus class="size-4" />
                 Ajouter un jiri
             </button>
             <button type="button" class="my-transition inline-flex items-center gap-1 rounded-2xl bg-c-green px-4 py-3 font-primary text-sm font-semibold text-c-white hover:bg-c-green/90">
+                <x-icons.plus class="size-4" />
                 Ajouter un projet
             </button>
             <button type="button" class="my-transition inline-flex items-center gap-1 rounded-2xl bg-c-green px-4 py-3 font-primary text-sm font-semibold text-c-white hover:bg-c-green/90">
+                <x-icons.plus class="size-4" />
                 Ajouter un contact
             </button>
         </div>
@@ -38,7 +41,7 @@
         <div class="flex items-end justify-between">
             <x-ui.titles.h3>Les jiris récents</x-ui.titles.h3>
 
-            <a href="{{ route('jiri') }}" class="font-primary text-sm text-c-green hover:underline">Voir tous les jiris</a>
+            <a href="{{ route('jiri') }}" class="inline-flex items-center gap-1 font-primary text-sm text-c-green hover:underline">Voir tous les jiris <x-icons.arrow-right class="size-4" /></a>
         </div>
 
         <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
@@ -61,7 +64,7 @@
         <div class="flex items-end justify-between">
             <x-ui.titles.h3>Les projets</x-ui.titles.h3>
 
-            <a href="{{ route('project') }}" class="font-primary text-sm text-c-green hover:underline">Voir tous les projets</a>
+            <a href="{{ route('project') }}" class="inline-flex items-center gap-1 font-primary text-sm text-c-green hover:underline">Voir tous les projets <x-icons.arrow-right class="size-4" /></a>
         </div>
 
         <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
@@ -81,7 +84,7 @@
         <div class="flex items-end justify-between">
             <x-ui.titles.h3>Les contacts</x-ui.titles.h3>
 
-            <a href="{{ route('contact') }}" class="font-primary text-sm text-c-green hover:underline">Voir tous les contacts</a>
+            <a href="{{ route('contact') }}" class="inline-flex items-center gap-1 font-primary text-sm text-c-green hover:underline">Voir tous les contacts <x-icons.arrow-right class="size-4" /></a>
         </div>
 
         <div class="rounded-2xl bg-c-white my-box-shadow">
@@ -106,7 +109,10 @@
                             <td class="px-6 py-4">{{ $contact->email ?? '/' }}</td>
                             <td class="px-6 py-4">{{ $contact->matricule ?? '/' }}</td>
                             <td class="px-6 py-4">
-                                <a href="{{ route('contact.show', $contact) }}" class="text-c-green hover:underline">Voir</a>
+                                <livewire:cta
+                                    :items="[['label' => 'Voir', 'href' => route('contact.show', $contact)]]"
+                                    :key="'cta-contact-'.$contact->id"
+                                />
                             </td>
                         </tr>
                     @empty

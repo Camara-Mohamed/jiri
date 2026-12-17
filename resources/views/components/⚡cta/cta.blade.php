@@ -2,7 +2,7 @@
     <button type="button"
             @click="open = ! open"
             class="my-transition rounded-2xl px-3 py-1 font-primary text-sm text-text-light hover:bg-bg-light">
-        more
+        <x-icons.ellipsis-vertical class="size-5" />
     </button>
 
     <div x-show="open"
