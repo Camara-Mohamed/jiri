@@ -15,6 +15,6 @@
         <x-form.input name="password" type="password" label="Nouveau mot de passe" required />
         <x-form.input name="password_confirmation" type="password" label="Confirmer le mot de passe" required />
 
-        <x-ui.button type="submit">Changer le mot de passe</x-ui.button>
+        <x-form.button type="submit">Changer le mot de passe</x-form.button>
     </form>
 </x-public.auth>

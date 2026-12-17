@@ -28,6 +28,8 @@
     --color-c-green: #3F6F62;
     --color-c-green-hover: #CFE0DA;
 
+    --color-pink-light: #FCE4E4;
+
     /* Status */
     --color-c-sucess: #3E7862;
     --color-c-sucess-light: #DCEAE4;
@@ -44,7 +46,11 @@
     --ease-spring: cubic-bezier(0.35, 1.60, 0.65, 1);
 
     /* Les Durations */
-    --duration-animation : 200ms;
+    --duration-animation: 200ms;
+
+    /* Les Shadows */
+    --shadow-card-light: 0px 8px 16px 0px rgb(0 0 0 / 0.10);
+    --shadow-card: 0px 24px 56px 0px rgb(0 0 0 / 0.22);
 
 }
 
@@ -53,4 +59,11 @@
     transition-property: all;
     transition-duration: var(--duration-animation);
     transition-timing-function: var(--ease-spring);
+}
+
+/* Les ombres */
+@utility my-box-shadow {
+    box-shadow: var(--shadow-card-light), var(--shadow-card);
+
+    /* TODO : mettre un truc au hover */
 }

@@ -1,4 +1,4 @@
-<x-layout.app title="Accueil">
+<x-public.guest title="Accueil">
     <h1>Page d'Accueil</h1>
 
     @auth
@@ -7,4 +7,4 @@
         <a href="{{ route('login') }}">Se connecter</a>
         <a href="{{ route('register') }}">S'inscrire</a>
     @endauth
-</x-layout.app>
+</x-public.guest>

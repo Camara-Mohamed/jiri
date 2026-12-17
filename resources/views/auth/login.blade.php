@@ -19,6 +19,6 @@
             <x-ui.link href="{{ route('password.request') }}">Mot de passe oublié ?</x-ui.link>
         </div>
 
-        <x-ui.button type="submit">Se connecter</x-ui.button>
+        <x-form.button type="submit">Se connecter</x-form.button>
     </form>
 </x-public.auth>
