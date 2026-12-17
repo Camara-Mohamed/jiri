@@ -1,9 +1,9 @@
 @php
     $items = [
-        ['label' => 'Dashboard', 'route' => 'dashboard'],
-        ['label' => 'Les Jiris', 'route' => 'jiri'],
-        ['label' => 'Les Contacts', 'route' => 'contact'],
-        ['label' => 'Les Projets', 'route' => 'project'],
+        ['label' => 'Dashboard', 'route' => 'dashboard', 'icon' => 'layout-dashboard'],
+        ['label' => 'Les Jiris', 'route' => 'jiri', 'icon' => 'presentation'],
+        ['label' => 'Les Contacts', 'route' => 'contact', 'icon' => 'contact-round'],
+        ['label' => 'Les Projets', 'route' => 'project', 'icon' => 'file-text'],
     ];
 @endphp
 
@@ -22,11 +22,12 @@
                 <a
                     href="{{ route($item['route']) }}"
                     @class([
-                        'rounded-2xl px-6 py-3 font-secondary text-base my-transition',
+                        'flex items-center gap-3 rounded-2xl px-6 py-3 font-secondary text-base my-transition',
                         'bg-c-green-hover text-text-normal' => $active,
                         'text-c-white hover:bg-c-green-hover hover:text-text-normal' => ! $active,
                     ])
                 >
+                    <x-dynamic-component :component="'icons.'.$item['icon']" class="size-5 shrink-0" />
                     {{ $item['label'] }}
                 </a>
             @endforeach
@@ -52,8 +53,9 @@
             @csrf
             <button
                 type="submit"
-                class="w-full rounded-2xl bg-c-alert-light px-6 py-3 text-left font-secondary text-c-alert my-transition hover:bg-c-alert hover:text-c-white"
+                class="flex w-full items-center gap-3 rounded-2xl bg-c-alert-light px-6 py-3 text-left font-secondary text-c-alert my-transition hover:bg-c-alert hover:text-c-white"
             >
+                <x-icons.log-out class="size-5 shrink-0" />
                 Se Déconnecter
             </button>
         </form>

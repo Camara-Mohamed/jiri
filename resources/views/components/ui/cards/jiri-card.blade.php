@@ -35,7 +35,8 @@
     </div>
 
     <a href="{{ $href }}"
-       class="flex items-center justify-between rounded-b-2xl px-6 py-4 font-primary text-sm text-text-light ">
-        <span>En savoir plus</span>
+       class="my-transition flex items-center justify-between rounded-b-2xl px-6 py-4 font-primary text-sm text-text-light hover:bg-c-green-hover hover:text-text-normal">
+        <span class="underline">En savoir plus</span>
+        <x-icons.arrow-right class="size-4" />
     </a>
 </div>
